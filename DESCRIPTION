@@ -12,6 +12,7 @@ Roxygen: list(markdown = TRUE)
 Imports: 
     dplyr,
     foreign,
+    magrittr,
     nngeo,
     purrr,
     readr,
@@ -20,3 +21,7 @@ Imports:
     terra (>= 1.9.60),
     tibble,
     tidyselect
+Suggests: 
+    testthat (>= 3.0.0),
+    tidyterra
+Config/testthat/edition: 3
