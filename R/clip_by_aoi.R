@@ -1,8 +1,14 @@
-#' Clip a raster by an area of interest, extending raster with NAs if needed (with warning)
+#' Clip a SpatRaster by an area of interest
+#'
+#' `clip_by_aoi` returns a SpatRaster that has been clipped/cropped to a
+#' SpatVector (an area of interest), extending the initial raster if needed
+#' with NAs and giving a warning, rather than failing with an error. It is
+#' designed for use with fuel or fuel vegetation rasters but can be
+#' more generally used.
 #'
 #' @param rast A SpatRaster
 #' @param aoi A SpatVector
-#' @inheritParams terra::crop
+#' @param mask Logical. Should the aoi be used to mask the raster? Passed to terra::crop()
 #'
 #' @returns A SpatRaster
 #'

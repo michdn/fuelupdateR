@@ -2,7 +2,7 @@
 % Please edit documentation in R/clip_by_aoi.R
 \name{clip_by_aoi}
 \alias{clip_by_aoi}
-\title{Clip a raster by an area of interest, extending raster with NAs if needed (with warning)}
+\title{Clip a SpatRaster by an area of interest}
 \usage{
 clip_by_aoi(rast, aoi, mask = TRUE)
 }
@@ -11,13 +11,17 @@ clip_by_aoi(rast, aoi, mask = TRUE)
 
 \item{aoi}{A SpatVector}
 
-\item{mask}{logical. Should \code{y} be used to mask? Only used if \code{y} is a SpatVector, SpatRaster or sf}
+\item{mask}{Logical. Should the aoi be used to mask the raster? Passed to terra::crop()}
 }
 \value{
 A SpatRaster
 }
 \description{
-Clip a raster by an area of interest, extending raster with NAs if needed (with warning)
+\code{clip_by_aoi} returns a SpatRaster that has been clipped/cropped to a
+SpatVector (an area of interest), extending the initial raster if needed
+with NAs and giving a warning, rather than failing with an error. It is
+designed for use with fuel or fuel vegetation rasters but can be
+more generally used.
 }
 \examples{
 library(terra)
