@@ -8,7 +8,7 @@
 #'
 #' @param rast A SpatRaster
 #' @param aoi A SpatVector
-#' @param mask Logical. Should the aoi be used to mask the raster? Passed to terra::crop()
+#' @param mask Logical. Should the aoi be used to mask the raster? Passed to [terra::crop()]
 #'
 #' @returns A SpatRaster
 #'
@@ -51,4 +51,56 @@ clip_by_aoi <- function(rast, aoi, mask = TRUE) {
     rast_clip <- terra::crop(rast_clip, aoi, mask = mask)
   }
   rast_clip
+}
+
+
+#' Identify the LANDFIRE zones that overlap with the area of interest
+#'
+#' @param aoi A SpatVector or sf object of an area of interest in CRS EPSG:5070
+#' @param zones90km A SpatVector or sf object of the LANDFIRE 90km shapefile
+#'   (conus_mz_90k.shp downloaded from LANDFIRE's website: https://www.landfire.gov/data-downloads/zip/LF_CONUS_mz90k_0k_shps.zip)
+#' @param zone_field The zone number field, `ZONE_NUM`, (or equivalent) from LANDFIRE's conus_mz_90k.shp
+#'
+#' @returns A vector of zone numbers
+#'
+#' @export
+#' @examples
+#' \dontrun{
+#' identify_zones(terra::vect("my_area.shp"), sf::st_read("conus_mz_90k.shp"))
+#' }
+identify_zones <- function(aoi, zones90km, zone_field = "ZONE_NUM") {
+  # TODO Test & reproject CRS of aoi to EPSG 5070 if needed?
+  #
+  # Convert to sf if necessary
+  # vect to sf to be able to use sf::st_intersection()
+  if ("SpatVector" %in% (class(zones90km))) {
+    zones90km_sf <- zones90km %>% sf::st_as_sf()
+  } else if ("sf" %in% (class(zones90km))) {
+    zones90km_sf <- zones90km
+  }
+  if ("SpatVector" %in% (class(aoi))) {
+    aoi_sf <- aoi %>% sf::st_as_sf()
+  } else if ("sf" %in% (class(zones90km))) {
+    aoi_sf <- aoi
+  }
+  # st_intersection() gives warning about assuming spatial constant attribute variables
+  # suppress that one warning while letting any others through
+  handle_const_attr <- function(w) {
+    condition <- conditionMessage(w)
+    if (
+      grepl(
+        "attribute variables are assumed to be spatially constant",
+        condition
+      )
+    ) {
+      invokeRestart("muffleWarning")
+    }
+  }
+  withCallingHandlers(
+    aoi_zones_sf <- sf::st_intersection(zones90km_sf, aoi_sf),
+    warning = handle_const_attr
+  )
+
+  # list of zone numbers that overlap with AOI
+  zones_lim <- aoi_zones_sf %>% dplyr::pull({{ zone_field }})
 }

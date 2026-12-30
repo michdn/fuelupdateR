@@ -11,16 +11,9 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
     dplyr,
-    foreign,
     magrittr,
-    nngeo,
-    purrr,
-    readr,
     sf (>= 1.1.4),
-    stringr,
-    terra (>= 1.9.60),
-    tibble,
-    tidyselect
+    terra (>= 1.9.60)
 Suggests: 
     testthat (>= 3.0.0),
     tidyterra
