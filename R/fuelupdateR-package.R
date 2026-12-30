@@ -3,6 +3,7 @@
 
 ## usethis namespace: start
 #' @importFrom magrittr %>%
+#' @importFrom rlang .data
 ## usethis namespace: end
 
 ## mockable bindings: start

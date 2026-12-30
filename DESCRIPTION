@@ -11,8 +11,10 @@ Roxygen: list(markdown = TRUE)
 Imports: 
     dplyr,
     magrittr,
+    rlang,
     sf (>= 1.1.4),
-    terra (>= 1.9.60)
+    terra (>= 1.9.60),
+    tibble
 Suggests: 
     testthat (>= 3.0.0),
     tidyterra
