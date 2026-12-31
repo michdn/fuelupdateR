@@ -17,7 +17,6 @@
 #' \dontrun{
 #' create_fuelveg_rcl(readr::read_csv("LF2025_FVT.csv"))
 #' }
-
 create_fuelveg_rcl <- function(
   fuelveg_LF_csvdata
 ) {

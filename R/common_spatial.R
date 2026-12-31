@@ -53,7 +53,6 @@ clip_by_aoi <- function(rast, aoi, mask = TRUE) {
   rast_clip
 }
 
-
 #' Identify the LANDFIRE zones that overlap with the area of interest
 #'
 #' @param aoi A SpatVector or sf object of an area of interest in CRS EPSG:5070
@@ -69,7 +68,7 @@ clip_by_aoi <- function(rast, aoi, mask = TRUE) {
 #' identify_zones(terra::vect("my_area.shp"), sf::st_read("conus_mz_90k.shp"))
 #' }
 identify_zones <- function(aoi, zones90km, zone_field = "ZONE_NUM") {
-  # TODO Test & reproject CRS of aoi to EPSG 5070 if needed?
+  # TODO Test & reproject CRS of aoi to EPSG 5070 if needed? separate function, used often?
   #
   # Convert to sf if necessary
   # vect to sf to be able to use sf::st_intersection()
@@ -83,19 +82,6 @@ identify_zones <- function(aoi, zones90km, zone_field = "ZONE_NUM") {
   } else if ("sf" %in% (class(zones90km))) {
     aoi_sf <- aoi
   }
-  # st_intersection() gives warning about assuming spatial constant attribute variables
-  # suppress that one warning while letting any others through
-  handle_const_attr <- function(w) {
-    condition <- conditionMessage(w)
-    if (
-      grepl(
-        "attribute variables are assumed to be spatially constant",
-        condition
-      )
-    ) {
-      invokeRestart("muffleWarning")
-    }
-  }
   withCallingHandlers(
     aoi_zones_sf <- sf::st_intersection(zones90km_sf, aoi_sf),
     warning = handle_const_attr
@@ -103,4 +89,43 @@ identify_zones <- function(aoi, zones90km, zone_field = "ZONE_NUM") {
 
   # list of zone numbers that overlap with AOI
   zones_lim <- aoi_zones_sf %>% dplyr::pull({{ zone_field }})
+}
+
+#' Handle (suppress) warning on assuming constant attributes
+#'
+#' @param w warning from [sf::st_intersection()]
+#'
+#' @returns Any other warnings if generated
+#'
+handle_const_attr <- function(w) {
+  # st_intersection() gives warning about assuming spatial constant attribute variables
+  # suppress that one warning while letting any others through
+  condition <- conditionMessage(w)
+  if (
+    grepl(
+      "attribute variables are assumed to be spatially constant",
+      condition
+    )
+  ) {
+    invokeRestart("muffleWarning")
+  }
+}
+
+#' Handle (suppress) warning on no from values present during reclass
+#'
+#' @param w warning from [terra::subst()]
+#'
+#' @returns Any other generated warnings
+#'
+handle_no_special_NAs <- function(w) {
+  # subst() gives warning if there were no from values
+  #  (e.g. -1111, -9999 in the fuel and bps processing)
+  # in that area of interest to reclassify.
+  # Suppressing that one warning while letting any others through
+  condition <- conditionMessage(w)
+  if (
+    grepl("all 'from' values are missing, returning a copy of 'x'", condition)
+  ) {
+    invokeRestart("muffleWarning")
+  }
 }

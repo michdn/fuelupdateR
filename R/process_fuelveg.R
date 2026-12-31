@@ -11,8 +11,16 @@
 #'   See [create_fuelveg_rcl()].
 #' @param aoi A SpatVector of the area of interest
 #'
-#' @returns A SpatRaster
+#' @returns A SpatRaster masked to the AOI
 #'
+#' @examples
+#' \dontrun{
+#' process_fuelveg(
+#'   fuel_veg = terra::rast("LF2025_FVT_CONUS.tif"),
+#'   fuelveg_rcl = create_fuelveg_rcl(readr::read_csv("LF2025_FVT.csv")),
+#'   aoi = sf::read_sf("my_aoi.shp")
+#' )
+#' }
 process_fuelveg <- function(
   fuel_veg,
   fuelveg_rcl,

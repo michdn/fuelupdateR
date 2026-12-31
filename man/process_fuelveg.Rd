@@ -15,7 +15,7 @@ See \code{\link[=create_fuelveg_rcl]{create_fuelveg_rcl()}}.}
 \item{aoi}{A SpatVector of the area of interest}
 }
 \value{
-A SpatRaster
+A SpatRaster masked to the AOI
 }
 \description{
 Processes a raw LANDFIRE fuel vegetation raster for use in encoding a
@@ -23,4 +23,13 @@ criteria raster for rule-matching with LFTFCT rules.
 Crops & masks raster to the AOI, and encodes the values into a shortened
 values (1 less digit), the "double-encoding" of creating the
 criteria-encoded raster for applying rules.
+}
+\examples{
+\dontrun{
+process_fuelveg(
+  fuel_veg = terra::rast("LF2025_FVT_CONUS.tif"),
+  fuelveg_rcl = create_fuelveg_rcl(readr::read_csv("LF2025_FVT.csv")),
+  aoi = sf::read_sf("my_aoi.shp")
+)
+}
 }
