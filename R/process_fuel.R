@@ -33,4 +33,5 @@ process_fuel <- function(
     ),
     warning = handle_no_special_NAs
   )
+  this_clip
 }

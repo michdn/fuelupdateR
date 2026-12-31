@@ -3,6 +3,8 @@
 export(clip_by_aoi)
 export(create_fuelveg_rcl)
 export(identify_zones)
+export(process_bps)
 export(process_fuel)
+export(process_fuelveg)
 importFrom(magrittr,"%>%")
 importFrom(rlang,.data)

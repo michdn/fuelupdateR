@@ -13,6 +13,7 @@
 #'
 #' @returns A SpatRaster masked to the AOI
 #'
+#' @export
 #' @examples
 #' \dontrun{
 #' process_fuelveg(
