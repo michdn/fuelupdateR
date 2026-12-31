@@ -4,10 +4,10 @@
 \alias{process_fuelveg}
 \title{Prepares a LANDFIRE fuel vegetation raster (FVC, FVH, and FVT)}
 \usage{
-process_fuelveg(fuel_veg, fuelveg_rcl, aoi)
+process_fuelveg(fuelveg, fuelveg_rcl, aoi)
 }
 \arguments{
-\item{fuel_veg}{A SpatRaster of one of LANDFIRE's fuel vegetation raster (FVC, FVH, or FVT)}
+\item{fuelveg}{A SpatRaster of one of LANDFIRE's fuel vegetation raster (FVC, FVH, or FVT)}
 
 \item{fuelveg_rcl}{A Matrix crosswalk of original LANDFIRE values to shortened encoded values.
 See \code{\link[=create_fuelveg_rcl]{create_fuelveg_rcl()}}.}
@@ -27,7 +27,7 @@ criteria-encoded raster for applying rules.
 \examples{
 \dontrun{
 process_fuelveg(
-  fuel_veg = terra::rast("LF2025_FVT_CONUS.tif"),
+  fuelveg = terra::rast("LF2025_FVT_CONUS.tif"),
   fuelveg_rcl = create_fuelveg_rcl(readr::read_csv("LF2025_FVT.csv")),
   aoi = sf::read_sf("my_aoi.shp")
 )

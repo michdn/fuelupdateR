@@ -14,7 +14,8 @@ Imports:
     rlang,
     sf (>= 1.1.4),
     terra (>= 1.9.60),
-    tibble
+    tibble,
+    tidyselect
 Suggests: 
     testthat (>= 3.0.0),
     tidyterra

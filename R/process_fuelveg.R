@@ -6,7 +6,7 @@
 #'   values (1 less digit), the "double-encoding" of creating the
 #'   criteria-encoded raster for applying rules.
 #'
-#' @param fuel_veg A SpatRaster of one of LANDFIRE's fuel vegetation raster (FVC, FVH, or FVT)
+#' @param fuelveg A SpatRaster of one of LANDFIRE's fuel vegetation raster (FVC, FVH, or FVT)
 #' @param fuelveg_rcl A Matrix crosswalk of original LANDFIRE values to shortened encoded values.
 #'   See [create_fuelveg_rcl()].
 #' @param aoi A SpatVector of the area of interest
@@ -17,18 +17,18 @@
 #' @examples
 #' \dontrun{
 #' process_fuelveg(
-#'   fuel_veg = terra::rast("LF2025_FVT_CONUS.tif"),
+#'   fuelveg = terra::rast("LF2025_FVT_CONUS.tif"),
 #'   fuelveg_rcl = create_fuelveg_rcl(readr::read_csv("LF2025_FVT.csv")),
 #'   aoi = sf::read_sf("my_aoi.shp")
 #' )
 #' }
 process_fuelveg <- function(
-  fuel_veg,
+  fuelveg,
   fuelveg_rcl,
   aoi
 ) {
   # clip and mask raster to AOI
-  this_clip <- clip_by_aoi(fuel_veg, aoi = aoi, mask = TRUE)
+  this_clip <- clip_by_aoi(fuelveg, aoi = aoi, mask = TRUE)
   ## Reclass / FV* encoding (first of the double encoding)
   # others = -1 to see if any did not reclass correctly (rcl has NA to NA)
   this_fv <- terra::classify(this_clip, rcl = fuelveg_rcl, others = -1)
